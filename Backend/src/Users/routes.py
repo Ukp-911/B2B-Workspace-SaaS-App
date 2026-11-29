@@ -1,5 +1,5 @@
 from fastapi import APIRouter,Depends,HTTPException
-from .schemas import User_response
+from .schemas import User_response, My_orgs_response
 from src.auth.auth import get_current_user,verify_pswd,hash_pswd
 from src.database.models import Users,Membership,Organisation,Tasks
 from sqlalchemy.orm import Session
@@ -66,4 +66,23 @@ def delete_own_account(user:Users=Depends(get_current_user),db:Session=Depends(g
     db.query(Tasks).filter(Tasks.created_by==user.uid).update({Tasks.created_by:None})
     db.query(Users).filter(Users.uid==user.uid).delete()
     db.commit()
+    return {
+        "message":"Your account has been deleted"
+    }
 
+@app_routes.get("/me/organisations", response_model=list[My_orgs_response])
+def my_orgs(user:Users=Depends(get_current_user),db:Session=Depends(get_db)):
+    orgs_present=db.query(Membership,Organisation).join(
+        Organisation,Membership.org_id==Organisation.org_id
+    ).filter(
+        user.uid==Membership.user_id
+    ).all()
+    orgs_present_list=[]
+    for m,o in orgs_present:
+        dict_to_add={
+            "organisation_id":o.org_id,
+            "organisation_name":o.name,
+            "organisation_role":m.role
+        }
+        orgs_present_list.append(dict_to_add)
+    return orgs_present_list

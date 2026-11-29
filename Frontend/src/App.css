@@ -1,0 +1,17 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: white;
+}
+
+body {
+    border:2px solid white;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 60%, #1c2539 0%, #141c30 55%, #0d1526 100%);
+    background-attachment: fixed;
+}
+
+.outerdiv {
+    border:2px solid red
+}
