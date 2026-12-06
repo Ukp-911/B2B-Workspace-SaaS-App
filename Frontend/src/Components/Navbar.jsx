@@ -14,9 +14,10 @@ const Navbar = () => {
                 NEXORA
             </div>
             <ul className="nav-links">
-                <li><NavLink to={"/dashboard"}>Dashboard</NavLink></li>
-                <li><NavLink to={"/Workspaces"}>Workspaces</NavLink></li>
+                <li><NavLink to={"/Home"}>Home</NavLink></li>
+                <li><NavLink to={"/Features"}>Features</NavLink></li>
                 <li><NavLink to={"/Pricing"}>Pricing</NavLink></li>
+                <li><NavLink to={"/About"}>About</NavLink></li>
             </ul>
             <div className="auth-buttons">
                 <button className="login" onClick={handleLogin}>Login</button>
