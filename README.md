@@ -1,4 +1,4 @@
-# NEXORA: B2B Workspace SaaS
+# B2B Workspace SaaS
 
 A multi-tenant task management platform where teams work in **organisations**, with **role-based permissions** enforced on the backend. Authentication, authorization, and tenant isolation are built from scratch, with no third-party auth provider.
 
