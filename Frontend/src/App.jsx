@@ -6,6 +6,7 @@ import Home from "./Components/Home.jsx"
 import Features from "./Components/Features.jsx"
 import Pricing from "./Components/Pricing.jsx"
 import About from "./Components/About.jsx"
+import Login from "./AuthComponents/login.jsx"
 const Work = createBrowserRouter([
         {
             path:"/",
@@ -29,9 +30,14 @@ const Work = createBrowserRouter([
                     element:<About/>
                 }
             ]
+        },
+        {
+            path:'/login',
+            element:<Login/>
         }
     ])
 const App = () => {
+    const [login,setlogin]=useState(false)
     return (
         <>
             <RouterProvider router={Work}/>
