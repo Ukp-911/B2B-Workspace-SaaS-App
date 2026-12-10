@@ -6,7 +6,7 @@ const Navbar = () => {
         navigate("/login")
     }
     const handleSignUp=()=>{
-        navigate("/signup")
+        navigate("/signin")
     }
     return (
         <nav className="navbar">

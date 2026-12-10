@@ -70,7 +70,7 @@ const Login = () => {
                 </button>
 
                 <p className="login-footer">
-                    No account? <NavLink to="/signup">Sign Up</NavLink>
+                    No account? <NavLink to="/signin">Sign Up</NavLink>
                 </p>
             </form>
         </div>

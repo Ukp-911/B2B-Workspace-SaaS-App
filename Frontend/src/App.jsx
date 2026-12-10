@@ -7,6 +7,8 @@ import Features from "./Components/Features.jsx"
 import Pricing from "./Components/Pricing.jsx"
 import About from "./Components/About.jsx"
 import Login from "./AuthComponents/login.jsx"
+import SignIn from './AuthComponents/SignIn.jsx'
+import {Toaster} from 'react-hot-toast'
 const Work = createBrowserRouter([
         {
             path:"/",
@@ -34,12 +36,16 @@ const Work = createBrowserRouter([
         {
             path:'/login',
             element:<Login/>
+        },
+        {
+            path:'/signin',
+            element:<SignIn/>
         }
     ])
 const App = () => {
-    const [login,setlogin]=useState(false)
     return (
         <>
+            <Toaster position='top-right' />
             <RouterProvider router={Work}/>
         </>
     )
