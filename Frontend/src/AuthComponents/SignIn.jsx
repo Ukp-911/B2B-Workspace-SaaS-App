@@ -49,6 +49,9 @@ const SignIn = () => {
     }
     return (
         <div className="signup-page">
+            <button type="button" className="back-btn" onClick={() => navigate("/")}>
+                ← Home
+            </button>
             <form className="signup-card" onSubmit={handlesubmit}>
                 <h2>Create your account</h2>
                 <p className="signup-sub">Start managing your team's work</p>
@@ -71,7 +74,7 @@ const SignIn = () => {
 
                 <p className="signup-footer">
                     Already have an account? <NavLink to="/login">
-                    {loading ? "Signing in ..": "Sign in"}
+                        {loading ? "Signing in .." : "Sign in"}
                     </NavLink>
                 </p>
             </form>

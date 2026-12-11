@@ -4,6 +4,7 @@
     align-items: center;
     min-height: 70vh;
     padding: 40px 16px;
+    position:relative;
 }
 
 .login-card {
@@ -81,4 +82,19 @@
 .login-footer a {
     color: #6c8cff;
     text-decoration: none;
+}
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    border-color: #6c8cff;
 }

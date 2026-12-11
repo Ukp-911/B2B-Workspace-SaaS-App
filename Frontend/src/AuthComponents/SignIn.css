@@ -4,6 +4,7 @@
     align-items: center;
     min-height: 70vh;
     padding: 40px 16px;
+    position: relative;
 }
 
 .signup-card {
