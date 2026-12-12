@@ -49,7 +49,7 @@ const SignIn = () => {
     }
     return (
         <div className="signup-page">
-            <button type="button" className="back-btn" onClick={() => navigate("/")}>
+            <button type="button" className="back-btn" onClick={() => navigate("/Home")}>
                 ← Home
             </button>
             <form className="signup-card" onSubmit={handlesubmit}>

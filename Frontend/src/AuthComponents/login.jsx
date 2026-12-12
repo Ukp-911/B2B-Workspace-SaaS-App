@@ -38,7 +38,7 @@ const Login = () => {
     }
     return (
         <div className="login-page">
-            <button type="button" className="back-btn" onClick={() => navigate("/")}>
+            <button type="button" className="back-btn" onClick={() => navigate("/Home")}>
                 ← Home
             </button>
             <form className="login-card" onSubmit={handleSubmit}>

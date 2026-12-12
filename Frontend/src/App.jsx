@@ -16,8 +16,11 @@ const Work = createBrowserRouter([
             children:[
                 {
                     index: true,
-                    path: "Home",
                     element:<Home/>
+                },
+                {
+                    path: "Home",
+                    element :<Home/>
                 },
                 {
                     path: "Features",

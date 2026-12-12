@@ -83,3 +83,16 @@
 .signup:hover {
     background: #4f46e5;
 }
+
+.nav-links a {
+             /* normal state */
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+.nav-links a.active {
+  color: #8b5cf6;              /* violet from your design system */
+}
