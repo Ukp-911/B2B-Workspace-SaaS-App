@@ -1,0 +1,99 @@
+/* ---------- full-screen blue overlay ---------- */
+.loginreq-page {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    background: radial-gradient(ellipse at 50% 40%, rgba(40, 70, 170, 0.1) 0%, rgba(14, 26, 70, 0.2) 100%);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: loginreq-fade 0.3s ease both;
+}
+
+@keyframes loginreq-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ---------- card ---------- */
+.loginreq-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px 32px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.loginreq-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    background: rgba(108, 140, 255, 0.14);
+    border: 1px solid rgba(108, 140, 255, 0.35);
+    border-radius: 50%;
+    font-size: 28px;
+}
+
+.loginreq-card h2 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    letter-spacing: -0.5px;
+}
+
+.loginreq-card p {
+    margin: 0 0 28px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #b4bdd2;
+}
+
+/* ---------- buttons ---------- */
+.loginreq-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.loginreq-btn {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.loginreq-btn:hover {
+    transform: translateY(-2px);
+    border-color: #ffffff;
+}
+
+.loginreq-btn.primary {
+    background: linear-gradient(135deg, #6c8cff, #8b5cf6);
+    border-color: transparent;
+    box-shadow: 0 8px 24px rgba(108, 140, 255, 0.35);
+}
+
+/* ---------- back link ---------- */
+.loginreq-back {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #b4bdd2;
+    text-decoration: none;
+}
+
+.loginreq-back:hover {
+    color: #ffffff;
+}
