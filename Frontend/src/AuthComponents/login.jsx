@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { NavLink, useNavigate,useLocation } from 'react-router-dom'
 import "./login.css"
 const API_URL = "http://127.0.0.1:8000"
-
 const Login = () => {
+    const location=useLocation()
     const navigate = useNavigate()
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
@@ -72,7 +72,7 @@ const Login = () => {
                 </button>
 
                 <p className="login-footer">
-                    No account? <NavLink to="/signin">Sign Up</NavLink>
+                    No account? <NavLink to="/signin" state={location.state} replace>Sign Up</NavLink>
                 </p>
             </form>
         </div>

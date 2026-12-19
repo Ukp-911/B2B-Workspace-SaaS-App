@@ -1,7 +1,6 @@
-import { useState } from 'react'
 import "./App.css"
 import Layout from './Components/Layout.jsx'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider,useLocation,useRoutes } from 'react-router-dom'
 import Home from "./Components/Home.jsx"
 import Features from "./Components/Features.jsx"
 import Pricing from "./Components/Pricing.jsx"
@@ -10,7 +9,8 @@ import Login from "./AuthComponents/login.jsx"
 import SignIn from './AuthComponents/SignIn.jsx'
 import Dashboard from './Components/Dashboard.jsx'
 import { Toaster } from 'react-hot-toast'
-const Work = createBrowserRouter([
+import AuthModal from "./AuthComponents/AuthModal.jsx"
+const Routes = [
     {
         path: "/",
         element: <Layout />,
@@ -43,7 +43,29 @@ const Work = createBrowserRouter([
             { path: "signin", element: <SignIn /> },
         ]
     },
-])
+]
+const modalRoutes=[
+    {
+        path:"/login",
+        element:<AuthModal><Login/></AuthModal>
+    },
+    {
+        path:"/signin",
+        element:<AuthModal><SignIn/></AuthModal>
+    }
+]
+
+const Root=()=>{
+    const location=useLocation()
+    const background= location.state?.background
+    const page =useRoutes(Routes,background||location);
+    const modal=useRoutes(background?modalRoutes:[],location);
+    return <>
+    {page}{modal}
+    </>
+
+}
+const Work = createBrowserRouter([{path:"*",element:<Root/>}])
 const App = () => {
     return (
         <>

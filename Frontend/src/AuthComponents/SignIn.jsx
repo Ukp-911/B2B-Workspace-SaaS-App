@@ -1,8 +1,9 @@
 import "./SignIn.css"
 import { useState } from "react"
-import { useNavigate, NavLink } from "react-router-dom"
+import { useNavigate, NavLink, useLocation} from "react-router-dom"
 import toast from "react-hot-toast"
 const SignIn = () => {
+    const location=useLocation()
     const navigate = useNavigate()
     const [username, setusername] = useState("")
     const [email, setemail] = useState("")
@@ -39,7 +40,7 @@ const SignIn = () => {
             }
             else {
                 toast.success("User created")
-                navigate("/login")
+                navigate("/login", {replace: true, state:location.state})
             }
         } catch (err) {
             toast.error(err.message)
@@ -73,8 +74,9 @@ const SignIn = () => {
                 <button type="submit" disabled={loading}>Sign Up</button>
 
                 <p className="signup-footer">
-                    Already have an account? <NavLink to="/login">
-                        {loading ? "Signing in .." : "Sign in"}
+                    Already have an account? 
+                    <NavLink to="/login" state={location.state} replace>
+                        {loading ? "Signing in .." : "Sign In"}
                     </NavLink>
                 </p>
             </form>

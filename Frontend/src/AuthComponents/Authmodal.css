@@ -1,0 +1,52 @@
+/* Authmodal.css */
+
+.auth-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    overflow-y: auto;
+}
+
+.auth-modal-content {
+    position: relative;
+    max-height: 100vh;
+}
+
+.auth-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    z-index: 1001;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.auth-modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Neutralise the full-page styling of Login / SignIn when shown in the modal */
+.auth-modal-content .login-page,
+.auth-modal-content .signup-page {
+    min-height: auto;
+    background: transparent;
+    padding: 0;
+}
+
+.auth-modal-content .back-btn {
+    display: none;
+}

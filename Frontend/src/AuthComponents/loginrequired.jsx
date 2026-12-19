@@ -14,7 +14,7 @@ const LoginRequired = () => {
                     <NavLink to="/signin" className="loginreq-btn">Create an account</NavLink>
                 </div>
 
-                <NavLink to="/" className="loginreq-back">← Back to home</NavLink>
+                <NavLink to="/home" className="loginreq-back">← Back to home</NavLink>
             </div>
         </div>
     )
