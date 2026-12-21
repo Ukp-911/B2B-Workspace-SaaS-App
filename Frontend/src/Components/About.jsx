@@ -37,7 +37,7 @@ const About = () => {
                     <span className="about-gradient">clarity and security</span>
                 </h1>
                 <p>
-                    NEXORA is a multi-tenant task management platform. Every team gets its
+                    CoLab is a multi-tenant AI Workspace platform. Every team gets its
                     own workspace, with roles and permissions that are enforced on the server.
                 </p>
             </section>
@@ -102,7 +102,7 @@ const About = () => {
                         <h3>Ujjwal Kumar Pal</h3>
                         <span>Full-stack developer</span>
                         <p>
-                            NEXORA is a full-stack project built from scratch, including its
+                            CoLab is a full-stack project built from scratch, including its
                             authentication, organisations and role-based permissions, to learn
                             how production backends are designed.
                         </p>

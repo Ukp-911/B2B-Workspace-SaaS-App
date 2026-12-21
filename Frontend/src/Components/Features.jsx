@@ -41,7 +41,7 @@ const Features = () => {
                     <span className="features-gradient">take security seriously</span>
                 </h1>
                 <p>
-                    NEXORA combines simple task tracking with the workspace, role and
+                    CoLab combines simple task tracking with the workspace, role and
                     security model that real business software needs.
                 </p>
             </section>

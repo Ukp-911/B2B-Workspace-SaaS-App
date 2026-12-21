@@ -13,7 +13,7 @@ const Navbar = () => {
     return (
         <nav className="navbar">
             <div className="logo">
-                NEXORA
+                CoLab
             </div>
             <ul className="nav-links">
                 <li><NavLink to={"/Home"}>Home</NavLink></li>

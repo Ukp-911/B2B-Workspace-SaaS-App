@@ -24,13 +24,13 @@ const Home = () => {
     return (
         <div className="home">
             <section className="hero">
-                <span className="hero-badge">Task management for teams</span>
+                <span className="hero-badge">Workspace for teams</span>
                 <h1>
                     Organise work.<br />
                     <span className="gradient-text">Ship together.</span>
                 </h1>
                 <p className="hero-sub">
-                    NEXORA gives every team a secure workspace with roles, permissions
+                    CoLab gives every team a secure workspace with roles, permissions
                     and task tracking, so everyone knows what to do next.
                 </p>
                 <div className="hero-actions">

@@ -5,8 +5,8 @@ const Footer = () => {
         <footer className="footer">
             <div className="footer-top">
                 <div className="footer-brand">
-                    <div className="footer-logo">NEXORA</div>
-                    <p>Task management for teams. Organise work, assign roles, and ship together.</p>
+                    <div className="footer-logo">CoLab</div>
+                    <p>Workspace for teams. Organise work, assign roles, and ship together.</p>
                 </div>
 
                 <div className="footer-column">
@@ -28,7 +28,7 @@ const Footer = () => {
             </div>
 
             <div className="footer-bottom">
-                © {new Date().getFullYear()} NEXORA. All rights reserved.
+                © {new Date().getFullYear()} CoLab. All rights reserved.
             </div>
         </footer>
     )
