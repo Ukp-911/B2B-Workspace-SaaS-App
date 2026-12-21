@@ -1,12 +1,11 @@
 import "./navbar.css"
 import { NavLink, useNavigate,useLocation } from "react-router-dom"
-import useAuth from "../Hooks/useAuth"
+
 const Navbar = () => {
     const navigate=useNavigate()
     const location=useLocation()
-    const openAuth=useAuth()
     const handleLogin=()=>{
-        navigate("/login", {state:{background:location}})
+        navigate("/login", {state:{background:location}},{replace:true})
     }
     const handleSignUp=()=>{
         navigate("/signin", {state:{background:location}})
@@ -24,8 +23,8 @@ const Navbar = () => {
                 <li><NavLink to={"/About"}>About</NavLink></li>
             </ul>
             <div className="auth-buttons">
-                <button className="login" onClick={()=>openAuth("/login")}>Login</button>
-                <button className="signup" onClick={()=>openAuth("/signin")}>Sign In</button>
+                <button className="login" onClick={handleLogin}>Login</button>
+                <button className="signup" onClick={handleSignUp}>Sign In</button>
             </div>
         </nav>
     )
