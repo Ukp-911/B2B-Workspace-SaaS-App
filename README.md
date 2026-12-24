@@ -1,6 +1,6 @@
 # B2B Workspace SaaS
 
-A multi-tenant task management platform where teams work in **organisations**, with **role-based permissions** enforced on the backend. Authentication, authorization, and tenant isolation are built from scratch, with no third-party auth provider.
+A AI Workspace platform where teams work in **organisations**, with **role-based permissions** enforced on the backend. Authentication, authorization, and tenant isolation are built from scratch, with no third-party auth provider.
 
 **Stack:** React · FastAPI · PostgreSQL · SQLAlchemy · Alembic
 
