@@ -9,7 +9,8 @@ __pycache__/
 task.txt
 # Editor
 .vscode/
-
+project_context.md
+Design.md
 # Node (for the React app later)
 node_modules/
 dist/

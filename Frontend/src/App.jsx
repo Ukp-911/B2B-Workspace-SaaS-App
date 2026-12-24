@@ -63,7 +63,6 @@ const Root=()=>{
     return <>
     {page}{modal}
     </>
-
 }
 const Work = createBrowserRouter([{path:"*",element:<Root/>}])
 const App = () => {

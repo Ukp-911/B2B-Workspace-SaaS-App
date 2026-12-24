@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom"
+import { NavLink,useLocation } from "react-router-dom"
 import "./Home.css"
 
 const features = [
@@ -21,6 +21,7 @@ const board = [
 ]
 
 const Home = () => {
+    const location= useLocation()
     return (
         <div className="home">
             <section className="hero">
@@ -34,7 +35,7 @@ const Home = () => {
                     and task tracking, so everyone knows what to do next.
                 </p>
                 <div className="hero-actions">
-                    <NavLink to="/signin" className="btn btn-primary">Get started free</NavLink>
+                    <NavLink to="/signin" state={{background:location}} className="btn btn-primary" replace>Get started free</NavLink>
                     <NavLink to="/features" className="btn btn-ghost">See features</NavLink>
                 </div>
 
