@@ -19,16 +19,16 @@ const Login = () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: payload,
+                credentials: "include"
             })
             if (!res.ok) {
-                throw new Error(`HTTP ${res.status}`)
+                const data= await res.json()
+                throw new Error(`${data.detail.message}`)
             }
             else {
                 const data = await res.json();
                 console.log("logged in", data)
-                localStorage.setItem("access_token", data.access_token)
-                localStorage.setItem("refresh_token", data.refresh_token)
-                navigate("/workspace")
+                navigate("/workspace",{replace:true})
             }
         } catch (err) {
             setError(err.message)
@@ -38,7 +38,7 @@ const Login = () => {
     }
     return (
         <div className="login-page">
-            <button type="button" className="back-btn" onClick={() => navigate("/Home")}>
+            <button type="button" className="back-btn" onClick={() => navigate("/Home",{replace:true})}>
                 ← Home
             </button>
             <form className="login-card" onSubmit={handleSubmit}>

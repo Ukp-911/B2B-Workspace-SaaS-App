@@ -31,8 +31,8 @@ class ResponseUsernameUpdate(BaseModel):
     new_username:UpdateUsername
 
 class New_pswd(BaseModel):
-    new_pswd=str=Field(min_length=8, max_length=128)
-    old_pswd=str
+    new_pswd:str=Field(min_length=8, max_length=128)
+    old_pswd:str
 
 class My_orgs_response(BaseModel):
     organisation_id:UUID

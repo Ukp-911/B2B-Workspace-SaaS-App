@@ -10,6 +10,7 @@ import SignIn from './AuthComponents/SignIn.jsx'
 import Dashboard from './Components/Dashboard.jsx'
 import { Toaster } from 'react-hot-toast'
 import AuthModal from "./AuthComponents/AuthModal.jsx"
+import Workspace from "./Components/Workspace.jsx"
 const Routes = [
     {
         path: "/",
@@ -43,6 +44,7 @@ const Routes = [
             { path: "signin", element: <SignIn /> },
         ]
     },
+    {path:"/workspace",element:<Workspace/>}
 ]
 const modalRoutes=[
     {
