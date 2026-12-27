@@ -44,7 +44,10 @@ const Routes = [
             { path: "signin", element: <SignIn /> },
         ]
     },
-    {path:"/workspace",element:<Workspace/>}
+    {
+        path:"/workspace",
+        element:<Workspace/>
+    }
 ]
 const modalRoutes=[
     {

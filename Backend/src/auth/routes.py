@@ -75,4 +75,4 @@ def login(
 
 @auth_routes.post("/refresh", response_model=Refresh_response)
 def refresh(refresh_tok: refresh_request, db: Session = Depends(get_db)):
-    return {"status": "Success", "token": verify_refresh(refresh_tok.tok, db)}
+    return {"status": "Success", "access_token": verify_refresh(refresh_tok.tok, db)}

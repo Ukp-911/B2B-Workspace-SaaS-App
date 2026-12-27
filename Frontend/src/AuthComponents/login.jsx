@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useState,useContext } from 'react'
 import { NavLink, useNavigate,useLocation } from 'react-router-dom'
+import { AuthContext } from '../Auth/AuthProvider'
 import "./login.css"
 const API_URL = "http://127.0.0.1:8000"
 const Login = () => {
@@ -9,6 +10,8 @@ const Login = () => {
     const [password, setPassword] = useState("")
     const [error, setError] = useState("")
     const [loading, setLoading] = useState(false)
+    const {setaccesstoken} =useContext(AuthContext)
+
     const handleSubmit = async (e) => {
         e.preventDefault()
         setLoading(true)
@@ -27,8 +30,9 @@ const Login = () => {
             }
             else {
                 const data = await res.json();
-                console.log("logged in", data)
-                navigate("/workspace",{replace:true})
+                setaccesstoken(data.access_token)
+                const from = location.state?.from?.pathname ||"/workspace"
+                navigate(from)
             }
         } catch (err) {
             setError(err.message)
