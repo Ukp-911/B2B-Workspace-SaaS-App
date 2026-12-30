@@ -30,6 +30,7 @@ const Login = () => {
             }
             else {
                 const data = await res.json();
+                console.log(data.access_token)
                 setaccesstoken(data.access_token)
                 const from = location.state?.from?.pathname ||"/workspace"
                 navigate(from)

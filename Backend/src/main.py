@@ -5,9 +5,7 @@ from src.Users.routes import app_routes
 from fastapi.middleware.cors import CORSMiddleware
 app=FastAPI()
 
-origins = [
-    "http://localhost:5173"
-]
+origins = ["http://localhost:5173"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,

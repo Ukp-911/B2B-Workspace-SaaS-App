@@ -14,7 +14,7 @@ const LoginRequired = () => {
                     <NavLink to="/login" state={{ background: location }}  className="loginreq-btn primary" replace>Login</NavLink>
                     <NavLink to="/signin" state={{background: location}} className="loginreq-btn" replace>Create an account</NavLink>
                 </div>
-                <NavLink to="/home" className="loginreq-back">← Back to home</NavLink>
+                <NavLink to="/home" className="loginreq-back" replace>← Back to home</NavLink>
             </div>
         </div>
     )

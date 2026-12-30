@@ -11,6 +11,7 @@ import Dashboard from './Components/Dashboard.jsx'
 import { Toaster } from 'react-hot-toast'
 import AuthModal from "./AuthComponents/AuthModal.jsx"
 import Workspace from "./Components/Workspace.jsx"
+import ProtectedRoute from "./Auth/ProtectedRoute.jsx"
 const Routes = [
     {
         path: "/",
@@ -46,7 +47,10 @@ const Routes = [
     },
     {
         path:"/workspace",
-        element:<Workspace/>
+        element:
+        <ProtectedRoute>
+            <Workspace/>
+        </ProtectedRoute>
     }
 ]
 const modalRoutes=[

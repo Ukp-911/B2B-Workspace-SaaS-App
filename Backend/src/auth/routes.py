@@ -67,7 +67,7 @@ def login(
             value=refresh_token,
             max_age=7 * 24 * 60 * 60,
             httponly=True,
-            secure=True,
+            secure=False,
             samesite="lax",
         )
         return response
