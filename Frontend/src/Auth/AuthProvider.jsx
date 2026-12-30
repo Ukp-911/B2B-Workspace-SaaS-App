@@ -1,7 +1,7 @@
 import { useEffect, createContext, useState } from 'react'
 
 const AuthContext = createContext(null)
-const API_URL = "http://127.0.0.1:8000"
+const API_URL = "http://localhost:8000"
 
 const AuthProvider = ({children}) => {
 
@@ -19,7 +19,7 @@ const AuthProvider = ({children}) => {
                 return null
             }
             const data=await api.json()
-            setaccesstoken(data.access_token)    //bug yaha bug hoga access token check krte time
+            setaccesstoken(data.access_token)    
             return data.access_token
         } catch {
             setaccesstoken(null)

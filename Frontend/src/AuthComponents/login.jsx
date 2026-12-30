@@ -2,7 +2,7 @@ import { useState,useContext } from 'react'
 import { NavLink, useNavigate,useLocation } from 'react-router-dom'
 import { AuthContext } from '../Auth/AuthProvider'
 import "./login.css"
-const API_URL = "http://127.0.0.1:8000"
+const API_URL = "http://localhost:8000"
 const Login = () => {
     const location=useLocation()
     const navigate = useNavigate()
@@ -30,10 +30,9 @@ const Login = () => {
             }
             else {
                 const data = await res.json();
-                console.log(data.access_token)
                 setaccesstoken(data.access_token)
                 const from = location.state?.from?.pathname ||"/workspace"
-                navigate(from)
+                navigate(from, {replace: true})
             }
         } catch (err) {
             setError(err.message)

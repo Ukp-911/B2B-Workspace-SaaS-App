@@ -21,7 +21,7 @@ class refresh_request(BaseModel):
 
 class Refresh_response(BaseModel):
     status:str
-    token:str
+    access_token:str
 
 class UpdateUsername(BaseModel):
     username:str = Field(min_length=3, max_length=30)

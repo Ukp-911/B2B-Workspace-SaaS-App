@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException,Cookie
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 from src.database.connections import get_db
@@ -63,16 +63,16 @@ def login(
             content={"access_token": access_token, "token_type": "bearer"}
         )
         response.set_cookie(
-            key="refresh_token",
+            key="refresh_tok",
             value=refresh_token,
             max_age=7 * 24 * 60 * 60,
             httponly=True,
             secure=False,
-            samesite="lax",
+            
         )
         return response
 
 
 @auth_routes.post("/refresh", response_model=Refresh_response)
-def refresh(refresh_tok: refresh_request, db: Session = Depends(get_db)):
-    return {"status": "Success", "access_token": verify_refresh(refresh_tok.tok, db)}
+def refresh(refresh_tok: str | None = Cookie(default=None), db: Session = Depends(get_db)):
+    return {"status": "Success", "access_token": verify_refresh(refresh_tok, db)}

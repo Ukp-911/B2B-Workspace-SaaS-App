@@ -40,7 +40,7 @@ def verify_token(tok:str=Depends(scheme)):
         token=jwt.decode(tok,secret_key,algorithms=algorithm)
     except JWTError:
         raise HTTPException(
-            status_code=404,
+            status_code=401,
             detail={
                 "msg":"invalid token"
             }
